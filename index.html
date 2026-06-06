@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Excellence | Institution Benchmark Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --ivory: #f4f0e8;
+    --cream: #faf8f3;
+    --gold: #b8972a;
+    --gold-light: #d4b44a;
+    --amber: #e8a020;
+    --iit-blue: #003087;
+    --iit-accent: #0066cc;
+    --vit-red: #8b1a1a;
+    --vit-accent: #cc2200;
+    --psg-green: #1a4a2e;
+    --psg-accent: #2e7d4a;
+    --muted: #6b6860;
+    --line: rgba(10,10,15,0.1);
+    --glass: rgba(244,240,232,0.6);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(184,151,42,0.2);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-brand span { color: var(--ivory); font-weight: 300; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(244,240,232,0.6); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 1.6rem; border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0,48,135,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(139,26,26,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 60% at 50% 80%, rgba(26,74,46,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #0a0a0f 0%, #0f0f18 50%, #0d0d0a 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--ivory) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--ivory) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-ornament {
+    position: absolute; top: 20%; right: 8%;
+    width: 380px; height: 380px;
+    border: 1px solid rgba(184,151,42,0.12);
+    border-radius: 50%;
+    animation: rotate 40s linear infinite;
+  }
+  .hero-ornament::before {
+    content: ''; position: absolute; inset: 20px;
+    border: 1px solid rgba(184,151,42,0.08);
+    border-radius: 50%;
+    animation: rotate 25s linear infinite reverse;
+  }
+  .hero-ornament::after {
+    content: ''; position: absolute; inset: 60px;
+    border: 1px dashed rgba(184,151,42,0.06);
+    border-radius: 50%;
+  }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em; margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-title strong { font-weight: 600; }
+
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7; font-weight: 300;
+    color: rgba(244,240,232,0.65); max-width: 580px; margin-bottom: 3rem;
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 1rem 2.4rem; background: var(--gold);
+    color: var(--ink); font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    border: none; cursor: pointer; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%); transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-secondary {
+    padding: 1rem 2.4rem; border: 1px solid rgba(244,240,232,0.3);
+    color: var(--ivory); font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    cursor: pointer; transition: all 0.3s; background: transparent;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; bottom: 4rem; left: 4rem; right: 4rem;
+    display: flex; gap: 3rem; z-index: 2;
+  }
+  .hero-stat { display: flex; align-items: baseline; gap: 0.8rem; }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(244,240,232,0.45); max-width: 100px; line-height: 1.4;
+  }
+  .hero-stat-divider {
+    width: 1px; height: 40px; background: rgba(184,151,42,0.3);
+    align-self: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body {
+    font-size: 1rem; line-height: 1.75; font-weight: 300;
+    color: rgba(244,240,232,0.65); max-width: 600px; margin-top: 1rem;
+  }
+
+  .divider {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ── INTRO ── */
+  .intro { background: var(--ink); }
+  .intro-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .intro-blocks { display: flex; flex-direction: column; gap: 1.5rem; }
+  .intro-block {
+    padding: 1.8rem 2rem;
+    border-left: 2px solid var(--gold);
+    background: rgba(184,151,42,0.04);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .intro-block:hover {
+    background: rgba(184,151,42,0.08);
+    transform: translateX(6px);
+  }
+  .intro-block-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .intro-block-text {
+    font-size: 0.88rem; line-height: 1.65;
+    color: rgba(244,240,232,0.6); font-weight: 300;
+  }
+
+  /* ── INSTITUTIONS ── */
+  .institutions { background: #070708; }
+  .institutions-inner { max-width: 1300px; margin: 0 auto; }
+  .inst-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .inst-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(184,151,42,0.15);
+  }
+  .inst-card {
+    background: #0a0a0f;
+    padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+  .inst-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .inst-card.iit::before { background: linear-gradient(90deg, var(--iit-blue), var(--iit-accent)); }
+  .inst-card.vit::before { background: linear-gradient(90deg, var(--vit-red), var(--vit-accent)); }
+  .inst-card.psg::before { background: linear-gradient(90deg, var(--psg-green), var(--psg-accent)); }
+
+  .inst-card:hover { transform: translateY(-6px); background: #0d0d14; }
+
+  .inst-rank {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .inst-card.iit .inst-rank { color: var(--iit-accent); }
+  .inst-card.vit .inst-rank { color: var(--vit-accent); }
+  .inst-card.psg .inst-rank { color: var(--psg-accent); }
+
+  .inst-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.1;
+  }
+  .inst-sub {
+    font-size: 0.78rem; color: rgba(244,240,232,0.4);
+    letter-spacing: 0.05em; margin-bottom: 2rem;
+  }
+  .inst-badge {
+    display: inline-block; padding: 0.3rem 0.8rem;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 2rem;
+  }
+  .inst-card.iit .inst-badge { background: rgba(0,102,204,0.15); color: var(--iit-accent); border: 1px solid rgba(0,102,204,0.3); }
+  .inst-card.vit .inst-badge { background: rgba(204,34,0,0.12); color: #ff6644; border: 1px solid rgba(204,34,0,0.25); }
+  .inst-card.psg .inst-badge { background: rgba(46,125,74,0.15); color: #6abf8a; border: 1px solid rgba(46,125,74,0.3); }
+
+  .inst-metrics { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .inst-metric {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 0.8rem; border-bottom: 1px solid rgba(244,240,232,0.06);
+  }
+  .inst-metric-label { font-size: 0.76rem; color: rgba(244,240,232,0.45); letter-spacing: 0.05em; }
+  .inst-metric-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; }
+  .inst-card.iit .inst-metric-value { color: #6699dd; }
+  .inst-card.vit .inst-metric-value { color: #dd7755; }
+  .inst-card.psg .inst-metric-value { color: #6abf8a; }
+
+  .inst-strengths { margin-top: 1.5rem; }
+  .inst-strength-title {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(244,240,232,0.3); margin-bottom: 0.8rem;
+  }
+  .inst-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .inst-tag {
+    font-size: 0.68rem; padding: 0.25rem 0.7rem;
+    background: rgba(244,240,232,0.05); color: rgba(244,240,232,0.55);
+    border: 1px solid rgba(244,240,232,0.1);
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison { background: var(--ink); }
+  .comparison-inner { max-width: 1200px; margin: 0 auto; }
+  .table-wrapper { overflow-x: auto; margin-top: 3rem; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 2px solid rgba(184,151,42,0.4); }
+  thead th {
+    padding: 1.2rem 1.5rem; text-align: left;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-family: 'Space Mono', monospace; font-weight: 400;
+    color: rgba(244,240,232,0.45);
+  }
+  thead th:first-child { color: var(--gold); }
+  thead th.iit-col { color: #6699dd; }
+  thead th.vit-col { color: #dd7755; }
+  thead th.psg-col { color: #6abf8a; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(244,240,232,0.05);
+    transition: background 0.2s;
+  }
+  tbody tr:hover { background: rgba(184,151,42,0.04); }
+  td {
+    padding: 1.1rem 1.5rem; font-size: 0.85rem;
+    color: rgba(244,240,232,0.7); line-height: 1.5;
+    vertical-align: top;
+  }
+  td:first-child {
+    font-weight: 600; color: var(--ivory);
+    font-size: 0.78rem; letter-spacing: 0.04em;
+  }
+  .star { color: var(--gold); font-size: 0.65rem; margin-left: 0.3rem; }
+
+  /* ── STATS ── */
+  .stats-section { background: #070708; }
+  .stats-inner { max-width: 1200px; margin: 0 auto; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; background: rgba(184,151,42,0.12); margin-top: 4rem; }
+  .stat-card {
+    background: #0a0a0f; padding: 3rem 2rem; text-align: center;
+    position: relative; overflow: hidden; transition: all 0.3s;
+  }
+  .stat-card:hover { background: #0e0e18; }
+  .stat-card::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 2px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .stat-card:hover::after { width: 80px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--gold-light);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .stat-unit { font-size: 1.5rem; font-weight: 300; }
+  .stat-desc {
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(244,240,232,0.45); margin-bottom: 0.5rem;
+  }
+  .stat-source {
+    font-size: 0.65rem; color: rgba(244,240,232,0.25); font-style: italic;
+  }
+
+  /* ── RESEARCH ── */
+  .research-section { background: var(--ink); }
+  .research-inner { max-width: 1200px; margin: 0 auto; }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; align-items: start; }
+  .research-list { display: flex; flex-direction: column; gap: 1rem; }
+  .research-item {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+    padding: 1.5rem; border: 1px solid rgba(244,240,232,0.07);
+    transition: all 0.3s;
+  }
+  .research-item:hover { border-color: rgba(184,151,42,0.3); background: rgba(184,151,42,0.03); }
+  .research-icon {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    font-size: 1.2rem;
+    background: rgba(184,151,42,0.08); flex-shrink: 0;
+  }
+  .research-item-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .research-item-body {
+    font-size: 0.82rem; line-height: 1.6;
+    color: rgba(244,240,232,0.55); font-weight: 300;
+  }
+
+  .research-highlights {
+    background: linear-gradient(135deg, rgba(0,48,135,0.12) 0%, rgba(184,151,42,0.08) 100%);
+    border: 1px solid rgba(184,151,42,0.15);
+    padding: 2.5rem;
+  }
+  .research-highlights h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;
+  }
+  .highlight-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 0; border-bottom: 1px solid rgba(244,240,232,0.07);
+  }
+  .highlight-row:last-child { border-bottom: none; }
+  .highlight-label { font-size: 0.82rem; color: rgba(244,240,232,0.55); }
+  .highlight-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--gold-light);
+  }
+
+  /* ── CAREERS ── */
+  .careers-section { background: #070708; }
+  .careers-inner { max-width: 1200px; margin: 0 auto; }
+  .career-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .career-card {
+    padding: 2.5rem 2rem;
+    background: #0a0a0f;
+    border: 1px solid rgba(244,240,232,0.06);
+    position: relative; overflow: hidden; transition: all 0.35s;
+    cursor: default;
+  }
+  .career-card::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-left: 1px solid rgba(184,151,42,0.1);
+    border-bottom: 1px solid rgba(184,151,42,0.1);
+    transform: translate(40px, -40px); transition: transform 0.35s;
+  }
+  .career-card:hover { border-color: rgba(184,151,42,0.25); transform: translateY(-4px); }
+  .career-card:hover::before { transform: translate(0,0); }
+  .career-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .career-path {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem; font-family: 'Space Mono', monospace;
+  }
+  .career-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .career-desc {
+    font-size: 0.82rem; line-height: 1.6;
+    color: rgba(244,240,232,0.5); font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .career-salary {
+    display: flex; align-items: baseline; gap: 0.5rem;
+  }
+  .salary-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; color: var(--gold-light);
+  }
+  .salary-label { font-size: 0.7rem; color: rgba(244,240,232,0.35); letter-spacing: 0.08em; }
+
+  /* ── WHY ── */
+  .why-section { background: var(--ink); }
+  .why-inner { max-width: 1200px; margin: 0 auto; }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .why-card {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(244,240,232,0.07);
+    transition: all 0.3s;
+  }
+  .why-card:hover { background: rgba(184,151,42,0.04); }
+  .why-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: rgba(184,151,42,0.2);
+    line-height: 1; align-self: start;
+  }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .why-text {
+    font-size: 0.85rem; line-height: 1.65;
+    color: rgba(244,240,232,0.55); font-weight: 300;
+  }
+
+  /* ── RECOMMENDATION ── */
+  .recommendation { background: #070708; }
+  .recommendation-inner { max-width: 1200px; margin: 0 auto; }
+  .rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 4rem; background: rgba(184,151,42,0.15); }
+  .rec-card {
+    background: #0a0a0f; padding: 3rem 2.5rem;
+    transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .rec-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  }
+  .rec-card.r1::after { background: linear-gradient(90deg, var(--iit-blue), var(--iit-accent)); }
+  .rec-card.r2::after { background: linear-gradient(90deg, var(--vit-red), var(--vit-accent)); }
+  .rec-card.r3::after { background: linear-gradient(90deg, var(--psg-green), var(--psg-accent)); }
+  .rec-card:hover { background: #0d0d14; transform: translateY(-4px); }
+  .rec-for {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(244,240,232,0.35); font-family: 'Space Mono', monospace; margin-bottom: 0.8rem;
+  }
+  .rec-inst {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; margin-bottom: 1.2rem;
+  }
+  .rec-card.r1 .rec-inst { color: #6699dd; }
+  .rec-card.r2 .rec-inst { color: #dd7755; }
+  .rec-card.r3 .rec-inst { color: #6abf8a; }
+  .rec-desc {
+    font-size: 0.85rem; line-height: 1.7;
+    color: rgba(244,240,232,0.55); font-weight: 300;
+  }
+  .rec-icon { font-size: 2.2rem; margin-bottom: 1.5rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--ink);
+    position: relative; overflow: hidden;
+    text-align: center; padding: 8rem 4rem;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(184,151,42,0.08) 0%, transparent 70%);
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-text {
+    font-size: 1rem; line-height: 1.7;
+    color: rgba(244,240,232,0.55); margin-bottom: 3rem; font-weight: 300;
+  }
+  .cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .cta-divider {
+    width: 1px; height: 60px; background: rgba(184,151,42,0.3);
+    margin: 2rem auto;
+  }
+  .cta-links { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .cta-link {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(244,240,232,0.4); text-decoration: none; transition: color 0.3s;
+  }
+  .cta-link:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #030305;
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(184,151,42,0.12);
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--gold);
+  }
+  .footer-brand span { color: rgba(244,240,232,0.4); font-weight: 300; }
+  .footer-note {
+    font-size: 0.72rem; color: rgba(244,240,232,0.25);
+    letter-spacing: 0.05em; font-family: 'Space Mono', monospace;
+  }
+
+  /* ── MISSING DATA NOTICE ── */
+  .missing-notice {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    color: rgba(232,160,32,0.6); font-family: 'Space Mono', monospace;
+  }
+  .missing-notice::before { content: '⚠'; font-size: 0.8rem; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 7rem 2rem 4rem; }
+    .hero-stats { left: 2rem; right: 2rem; flex-wrap: wrap; gap: 1.5rem; }
+    .intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .inst-cards { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .research-grid { grid-template-columns: 1fr; }
+    .career-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .rec-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.8rem; }
+    .hero-stats { position: relative; bottom: auto; left: auto; right: auto; margin-top: 3rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row { margin-bottom: 1.2rem; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; margin-bottom: 0.5rem;
+    color: rgba(244,240,232,0.65);
+  }
+  .progress-track {
+    height: 2px; background: rgba(244,240,232,0.08); position: relative; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; position: absolute; left: 0; top: 0;
+    background: var(--gold); width: 0;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .progress-fill.iit { background: linear-gradient(90deg, var(--iit-blue), var(--iit-accent)); }
+  .progress-fill.vit { background: linear-gradient(90deg, var(--vit-red), #ff6644); }
+  .progress-fill.psg { background: linear-gradient(90deg, var(--psg-green), var(--psg-accent)); }
+
+  /* ── TABS ── */
+  .tab-nav { display: flex; gap: 0; border-bottom: 1px solid rgba(244,240,232,0.1); margin-top: 3rem; }
+  .tab-btn {
+    padding: 0.8rem 1.8rem; background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(244,240,232,0.4); cursor: pointer; transition: all 0.3s;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: rgba(244,240,232,0.8); }
+  .tab-pane { display: none; padding-top: 2.5rem; }
+  .tab-pane.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Academic<span>Benchmark</span></a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#institutions">Institutions</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#careers">Careers</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta">Enquire Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Institutional Benchmark Report · 2025</div>
+    <h1 class="hero-title">
+      Where <em>Excellence</em><br>
+      Meets <strong>Ambition</strong>
+    </h1>
+    <p class="hero-sub">
+      A rigorous, parameter-wise comparative analysis of Tamil Nadu's premier engineering
+      institutions — IIT Madras, VIT, and PSG College of Technology — to empower every
+      student's most consequential decision.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#comparison">Explore Report</a>
+      <a class="btn-secondary" href="#institutions">View Institutions</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">3</span>
+      <span class="hero-stat-label">Elite Institutions Benchmarked</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12</span>
+      <span class="hero-stat-label">Comparative Parameters Analyzed</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">1<span class="hero-stat-label" style="font-family:Cormorant Garamond;font-size:1.6rem;color:var(--gold-light);">Cr</span></span>
+      <span class="hero-stat-label">Highest CTC Recorded</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">829</span>
+      <span class="hero-stat-label">Active Research Projects (IITM)</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="overview">
+  <div class="intro-inner">
+    <div>
+      <div class="section-label">Executive Summary</div>
+      <h2 class="section-title">Three <em>Distinct</em><br>Academic Profiles</h2>
+      <div class="divider"></div>
+      <p class="section-body">
+        This benchmark report evaluates three institutions through twelve rigorous parameters.
+        Each institution commands respect in its own domain — the challenge lies in
+        identifying the perfect fit for each student's unique ambitions.
+      </p>
+      <br>
+      <p class="section-body">
+        From India's undisputed research leader to a corporate placement powerhouse to a
+        heritage industrial engineering institution, this report provides the data-driven
+        clarity needed to make a life-defining choice.
+      </p>
+    </div>
+    <div class="intro-blocks reveal">
+      <div class="intro-block">
+        <div class="intro-block-title">IIT Madras — The Research Colossus</div>
+        <div class="intro-block-text">Ranked #1 in India for nine consecutive years, IITM is the definitive destination for research, innovation, and academic prestige. An "Institute of Eminence" with 146 patents and 829 active projects.</div>
+      </div>
+      <div class="intro-block reveal reveal-delay-1">
+        <div class="intro-block-title">VIT — The Placement Powerhouse</div>
+        <div class="intro-block-text">An A++ NAAC institution with industry-leading transparency — 14,044 placement offers, 868 recruiting companies, and the highest CTC of ₹1 Crore. The corporate gateway to global careers.</div>
+      </div>
+      <div class="intro-block reveal reveal-delay-2">
+        <div class="intro-block-title">PSG College of Technology — Industry Integrated</div>
+        <div class="intro-block-text">A legacy institution uniquely co-located with the PSG Industrial Institute, offering unparalleled hands-on exposure and deep industry integration for practical, core engineering excellence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTITUTIONS -->
+<section class="institutions" id="institutions">
+  <div class="institutions-inner">
+    <div class="inst-header reveal">
+      <div>
+        <div class="section-label">Institution Profiles</div>
+        <h2 class="section-title">Know Your <em>Options</em></h2>
+      </div>
+      <div class="section-body" style="max-width:300px;text-align:right;">
+        Hover each card to explore institutional strengths in depth.
+      </div>
+    </div>
+    <div class="inst-cards reveal">
+      <!-- IIT -->
+      <div class="inst-card iit">
+        <div class="inst-rank">Rank 1 · National Overall</div>
+        <div class="inst-name">IIT Madras</div>
+        <div class="inst-sub">Indian Institute of Technology · Chennai</div>
+        <div class="inst-badge">Institute of Eminence</div>
+        <div class="inst-metrics">
+          <div class="inst-metric">
+            <span class="inst-metric-label">National Ranking</span>
+            <span class="inst-metric-value">#1 · 9 Years</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Active Patents</span>
+            <span class="inst-metric-value">146</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Research Projects</span>
+            <span class="inst-metric-value">829</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Faculty Strength</span>
+            <span class="inst-metric-value">591</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Student Enrolment</span>
+            <span class="inst-metric-value">~9,926</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Placement Data</span>
+            <span class="inst-metric-value"><span class="missing-notice">Not disclosed</span></span>
+          </div>
+        </div>
+        <div class="inst-strengths">
+          <div class="inst-strength-title">Core Strengths</div>
+          <div class="inst-tags">
+            <span class="inst-tag">Research</span>
+            <span class="inst-tag">Innovation</span>
+            <span class="inst-tag">Global PhDs</span>
+            <span class="inst-tag">Patents</span>
+            <span class="inst-tag">Zanzibar Campus</span>
+          </div>
+        </div>
+      </div>
+      <!-- VIT -->
+      <div class="inst-card vit">
+        <div class="inst-rank">A++ NAAC · Top 2 India (ARWU)</div>
+        <div class="inst-name">VIT University</div>
+        <div class="inst-sub">Vellore Institute of Technology · 4 Campuses</div>
+        <div class="inst-badge">Deemed University</div>
+        <div class="inst-metrics">
+          <div class="inst-metric">
+            <span class="inst-metric-label">Global Rank (Engg)</span>
+            <span class="inst-metric-value">142nd</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Placement Offers</span>
+            <span class="inst-metric-value">14,044</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Highest CTC</span>
+            <span class="inst-metric-value">₹1 Crore</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Recruiting Companies</span>
+            <span class="inst-metric-value">868</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Int'l University Partners</span>
+            <span class="inst-metric-value">500+</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Campus Area</span>
+            <span class="inst-metric-value">62L sq.ft.</span>
+          </div>
+        </div>
+        <div class="inst-strengths">
+          <div class="inst-strength-title">Core Strengths</div>
+          <div class="inst-tags">
+            <span class="inst-tag">Placements</span>
+            <span class="inst-tag">Industry MoUs</span>
+            <span class="inst-tag">Scale</span>
+            <span class="inst-tag">Global Mobility</span>
+            <span class="inst-tag">70 UG Programs</span>
+          </div>
+        </div>
+      </div>
+      <!-- PSG -->
+      <div class="inst-card psg">
+        <div class="inst-rank">ISO 9001:2015 · Est. Legacy</div>
+        <div class="inst-name">PSG College of Technology</div>
+        <div class="inst-sub">Coimbatore, Tamil Nadu</div>
+        <div class="inst-badge">Heritage Institution</div>
+        <div class="inst-metrics">
+          <div class="inst-metric">
+            <span class="inst-metric-label">MHRD Ranking</span>
+            <span class="inst-metric-value">24th (2016)</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Library Volumes</span>
+            <span class="inst-metric-value">1 Lakh+</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Unique Advantage</span>
+            <span class="inst-metric-value">Industrial Co-location</span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Placement Data</span>
+            <span class="inst-metric-value"><span class="missing-notice">Not published</span></span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Recent Rankings</span>
+            <span class="inst-metric-value"><span class="missing-notice">Outdated data</span></span>
+          </div>
+          <div class="inst-metric">
+            <span class="inst-metric-label">Notable Alumna</span>
+            <span class="inst-metric-value">MIT TR35 Asia Top 10</span>
+          </div>
+        </div>
+        <div class="inst-strengths">
+          <div class="inst-strength-title">Core Strengths</div>
+          <div class="inst-tags">
+            <span class="inst-tag">Industrial Roots</span>
+            <span class="inst-tag">Practical Eng.</span>
+            <span class="inst-tag">PSG Ecosystem</span>
+            <span class="inst-tag">Core Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="section-label">By the Numbers</div>
+      <h2 class="section-title">The Data That <em>Matters</em></h2>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-num">146</div>
+        <div class="stat-desc">Patents Filed</div>
+        <div class="stat-source">IIT Madras · Research Output</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">14<span class="stat-unit">K+</span></div>
+        <div class="stat-desc">Placement Offers</div>
+        <div class="stat-source">VIT · Annual Recruitment 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">500<span class="stat-unit">+</span></div>
+        <div class="stat-desc">Foreign University Partners</div>
+        <div class="stat-source">VIT · International Mobility</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">9</div>
+        <div class="stat-desc">Consecutive #1 Rankings</div>
+        <div class="stat-source">IIT Madras · NIRF National Rankings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison" id="comparison">
+  <div class="comparison-inner">
+    <div class="reveal">
+      <div class="section-label">Parameter-wise Analysis</div>
+      <h2 class="section-title">Head-to-Head <em>Benchmark</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">
+        Twelve key decision parameters evaluated across all three institutions.
+        Missing data is flagged transparently — a reflection of institutional disclosure practices.
+      </p>
+    </div>
+
+    <!-- TABS FOR CATEGORIES -->
+    <div class="tab-nav reveal">
+      <button class="tab-btn active" onclick="showTab('tab-academic', this)">Academic</button>
+      <button class="tab-btn" onclick="showTab('tab-infra', this)">Infrastructure</button>
+      <button class="tab-btn" onclick="showTab('tab-industry', this)">Industry</button>
+      <button class="tab-btn" onclick="showTab('tab-global', this)">Global</button>
+    </div>
+
+    <div id="tab-academic" class="tab-pane active">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th class="iit-col">IIT Madras</th>
+              <th class="vit-col">VIT University</th>
+              <th class="psg-col">PSG College of Technology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Accreditation</td>
+              <td>Institute of Eminence (GoI)</td>
+              <td>A++ NAAC</td>
+              <td>ISO 9001:2015</td>
+            </tr>
+            <tr>
+              <td>National Ranking</td>
+              <td>#1 for 9 Consecutive Years <span class="star">★</span></td>
+              <td>Top 2 India (Shanghai ARWU)</td>
+              <td>24th MHRD Ranking <span class="missing-notice">2016 data</span></td>
+            </tr>
+            <tr>
+              <td>Global Ranking</td>
+              <td>–</td>
+              <td>142nd (Engg & Tech)</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td>Faculty Count</td>
+              <td>591 faculty members <span class="star">★</span></td>
+              <td>Incl. Foreign Adjunct Profs</td>
+              <td>Incl. Professor of Practice</td>
+            </tr>
+            <tr>
+              <td>Departments</td>
+              <td>18 Departments</td>
+              <td>70 UG + 58 PG + 15 Integrated</td>
+              <td>BE/BTech, ME/MTech, MCA, BSc, MSc</td>
+            </tr>
+            <tr>
+              <td>Highest Placement CTC</td>
+              <td><span class="missing-notice">Data not published</span></td>
+              <td>₹1 Crore <span class="star">★</span></td>
+              <td><span class="missing-notice">Data not published</span></td>
+            </tr>
+            <tr>
+              <td>Total Placement Offers</td>
+              <td><span class="missing-notice">Data not published</span></td>
+              <td>14,044 offers from 868 companies <span class="star">★</span></td>
+              <td><span class="missing-notice">Data not published</span></td>
+            </tr>
+            <tr>
+              <td>Online Programmes</td>
+              <td>Online BSc</td>
+              <td>VITOL Online Degrees</td>
+              <td>–</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-infra" class="tab-pane">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Infrastructure</th>
+              <th class="iit-col">IIT Madras</th>
+              <th class="vit-col">VIT University</th>
+              <th class="psg-col">PSG College of Technology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Campus Scale</td>
+              <td>Chennai (single campus)</td>
+              <td>62 lakh sq.ft., 4 cities <span class="star">★</span></td>
+              <td>Coimbatore (single campus)</td>
+            </tr>
+            <tr>
+              <td>Research Infrastructure</td>
+              <td>HPCE, Bioincubator, Research Park <span class="star">★</span></td>
+              <td>SpoRIC, CoE Medical Tech</td>
+              <td>Office of Dean Research, IPR Cell</td>
+            </tr>
+            <tr>
+              <td>Library</td>
+              <td>–</td>
+              <td>–</td>
+              <td>1 Lakh+ volumes</td>
+            </tr>
+            <tr>
+              <td>Student Wellness</td>
+              <td>Wellness Community Centre</td>
+              <td>Centre for VIT Happiness & Well Being</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td>Student Events</td>
+              <td>Campus Festivals, Women's Forum</td>
+              <td>Riviera Fest, Sports Camps</td>
+              <td>Hackathon Wins, FTC Wins</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-industry" class="tab-pane">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Industry Integration</th>
+              <th class="iit-col">IIT Madras</th>
+              <th class="vit-col">VIT University</th>
+              <th class="psg-col">PSG College of Technology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Key Industry Partners</td>
+              <td>ICSR, Incubation Cell, IITM Pravartak</td>
+              <td>Bajaj Auto, TATA Motors, L&T EduTech</td>
+              <td>Salzer Electronics, Pricol <span class="star">★</span></td>
+            </tr>
+            <tr>
+              <td>Unique Collaboration Model</td>
+              <td>IITM Research Park (Asia's first)</td>
+              <td>On-campus BEST Centre (Bajaj)</td>
+              <td>Physical co-location with PSG Industrial Institute <span class="star">★</span></td>
+            </tr>
+            <tr>
+              <td>Research Commercialization</td>
+              <td>146 Patents <span class="star">★</span></td>
+              <td>SpoRIC</td>
+              <td>IPR Cell, Research Conclave 2025</td>
+            </tr>
+            <tr>
+              <td>Incubation Ecosystem</td>
+              <td>IITM Incubation Cell (startups)</td>
+              <td>–</td>
+              <td>–</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-global" class="tab-pane">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Global Exposure</th>
+              <th class="iit-col">IIT Madras</th>
+              <th class="vit-col">VIT University</th>
+              <th class="psg-col">PSG College of Technology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>International Campus</td>
+              <td>IITM Zanzibar Campus <span class="star">★</span></td>
+              <td>4 Indian Campuses</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td>Int'l University Partners</td>
+              <td>20 (Joint PhDs)</td>
+              <td>500+ <span class="star">★</span></td>
+              <td>FN/OCI Admissions</td>
+            </tr>
+            <tr>
+              <td>Study Abroad Programmes</td>
+              <td>Joint Doctoral Programs</td>
+              <td>ITP + SAP (Semester Abroad) <span class="star">★</span></td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td>Notable Alumni Achievement</td>
+              <td>Distinguished Alum Awards</td>
+              <td>IFoS Rank 70, IFS Rank 110</td>
+              <td>MIT TR35 Asia Top 10 Innovator <span class="star">★</span></td>
+            </tr>
+            <tr>
+              <td>Financial Aid</td>
+              <td>PM Vidyalaxmi, Scholarships</td>
+              <td>UHET Scholarship, Vidya Lakshmi</td>
+              <td>AICTE Schemes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research-section" id="research">
+  <div class="research-inner">
+    <div class="reveal">
+      <div class="section-label">Research & Innovation</div>
+      <h2 class="section-title">Frontiers of <em>Knowledge</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="research-grid">
+      <div class="research-list reveal">
+        <div class="research-item">
+          <div class="research-icon">🔬</div>
+          <div>
+            <div class="research-item-title">National Cancer Tissue Biobank</div>
+            <div class="research-item-body">IIT Madras hosts one of India's most significant biomedical research facilities, contributing to cancer diagnostics and therapeutics at a national scale.</div>
+          </div>
+        </div>
+        <div class="research-item">
+          <div class="research-icon">⚡</div>
+          <div>
+            <div class="research-item-title">High-Performance Computing Environment</div>
+            <div class="research-item-body">HPCE at IITM enables cutting-edge computational research across AI, climate modelling, fluid dynamics, and materials science.</div>
+          </div>
+        </div>
+        <div class="research-item">
+          <div class="research-icon">🏭</div>
+          <div>
+            <div class="research-item-title">VIT SpoRIC — Sponsored Research</div>
+            <div class="research-item-body">VIT's Office of Sponsored Research and Industrial Consultancy facilitates funded research partnerships with industry and government bodies.</div>
+          </div>
+        </div>
+        <div class="research-item">
+          <div class="research-icon">🔩</div>
+          <div>
+            <div class="research-item-title">PSG Research Conclave 2025</div>
+            <div class="research-item-body">PSG's annual research showcase highlights its growing emphasis on applied research, with its IPR Cell supporting patent filing and technology transfer.</div>
+          </div>
+        </div>
+        <div class="research-item">
+          <div class="research-icon">🌐</div>
+          <div>
+            <div class="research-item-title">NEMS & Nanophotonics Centre</div>
+            <div class="research-item-body">One of IITM's specialized institute research centres working at the intersection of nano-engineering and photonics — a frontier of 21st-century materials science.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="research-highlights">
+          <h3>IITM Research at a Glance</h3>
+          <div class="highlight-row">
+            <span class="highlight-label">Active Research Projects</span>
+            <span class="highlight-val">829</span>
+          </div>
+          <div class="highlight-row">
+            <span class="highlight-label">Patents Filed</span>
+            <span class="highlight-val">146</span>
+          </div>
+          <div class="highlight-row">
+            <span class="highlight-label">National Research Centres</span>
+            <span class="highlight-val">Multiple</span>
+          </div>
+          <div class="highlight-row">
+            <span class="highlight-label">Joint PhD Institutions</span>
+            <span class="highlight-val">20</span>
+          </div>
+          <div class="highlight-row">
+            <span class="highlight-label">International Campus</span>
+            <span class="highlight-val">Zanzibar</span>
+          </div>
+        </div>
+        <br>
+        <div style="padding:2rem;border:1px solid rgba(244,240,232,0.07);">
+          <div class="section-label" style="margin-bottom:1.2rem;">Research Depth Index</div>
+          <div class="progress-row">
+            <div class="progress-label"><span>IIT Madras</span><span>Excellent</span></div>
+            <div class="progress-track"><div class="progress-fill iit" data-width="94"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label"><span>VIT University</span><span>Good</span></div>
+            <div class="progress-track"><div class="progress-fill vit" data-width="62"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label"><span>PSG College of Technology</span><span>Developing</span></div>
+            <div class="progress-track"><div class="progress-fill psg" data-width="45"></div></div>
+          </div>
+          <div class="section-label" style="margin-top:1.8rem;margin-bottom:1.2rem;">Placement Transparency</div>
+          <div class="progress-row">
+            <div class="progress-label"><span>IIT Madras</span><span>Not Disclosed</span></div>
+            <div class="progress-track"><div class="progress-fill iit" data-width="20"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label"><span>VIT University</span><span>Excellent</span></div>
+            <div class="progress-track"><div class="progress-fill vit" data-width="96"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-label"><span>PSG College of Technology</span><span>Not Disclosed</span></div>
+            <div class="progress-track"><div class="progress-fill psg" data-width="18"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers-section" id="careers">
+  <div class="careers-inner">
+    <div class="reveal">
+      <div class="section-label">Career Pathways</div>
+      <h2 class="section-title">Where Graduates <em>Thrive</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">
+        Each institution channels graduates into distinct but overlapping career trajectories.
+        The pathway that resonates with your ambition defines the right institutional fit.
+      </p>
+    </div>
+    <div class="career-grid reveal">
+      <div class="career-card">
+        <div class="career-icon">🔭</div>
+        <div class="career-path">IIT Madras → Research Track</div>
+        <div class="career-title">Scientist / Research Engineer</div>
+        <div class="career-desc">Doctoral programs, national laboratories, global research institutions, and deep-tech startups emerging from IITM's world-class incubation ecosystem.</div>
+        <div class="career-salary">
+          <span class="salary-val">₹18–40L</span>
+          <span class="salary-label">Typical Research CTC Range</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">💼</div>
+        <div class="career-path">VIT → Corporate Fast Track</div>
+        <div class="career-title">Software / Systems Engineer</div>
+        <div class="career-desc">Direct placement into 868+ top-tier companies including TCS (4,004 offers alone). Highest CTC of ₹1 Crore with a robust average package for mass recruiters.</div>
+        <div class="career-salary">
+          <span class="salary-val">₹1 Cr</span>
+          <span class="salary-label">Highest CTC Recorded</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">⚙️</div>
+        <div class="career-path">PSG → Core Engineering</div>
+        <div class="career-title">Manufacturing / Design Engineer</div>
+        <div class="career-desc">Co-location with PSG Industrial Institute enables hands-on exposure to manufacturing, automotive, and electronics sectors from day one of the academic journey.</div>
+        <div class="career-salary">
+          <span class="salary-val">₹6–15L</span>
+          <span class="salary-label">Estimated Core Eng. Range</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">🚀</div>
+        <div class="career-path">IIT Madras → Entrepreneurship</div>
+        <div class="career-title">Deep-Tech Founder</div>
+        <div class="career-desc">The IITM Incubation Cell and Research Park have produced some of India's most impactful deep-tech ventures. The entrepreneurship ecosystem here is unmatched nationally.</div>
+        <div class="career-salary">
+          <span class="salary-val">Unlimited</span>
+          <span class="salary-label">Startup Potential</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">🌍</div>
+        <div class="career-path">VIT → Global Mobility</div>
+        <div class="career-title">International Tech Professional</div>
+        <div class="career-desc">With 500+ foreign university partnerships and structured International Transfer Programmes, VIT graduates are primed for global careers from semester one.</div>
+        <div class="career-salary">
+          <span class="salary-val">Global</span>
+          <span class="salary-label">ITP + SAP International Pathway</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">🏅</div>
+        <div class="career-path">PSG → Industry Legacy</div>
+        <div class="career-title">Industry Innovator</div>
+        <div class="career-desc">PSG alumni include a Top 10 Technology Innovator under 35 in Asia (MIT Technology Review). The institution has a legacy of producing deeply competent practitioners.</div>
+        <div class="career-salary">
+          <span class="salary-val">Elite</span>
+          <span class="salary-label">MIT TR35 Asia Alumni Recognition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="section-label">Decision Framework</div>
+      <h2 class="section-title">Why This <em>Analysis</em> Matters</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div>
+          <div class="why-title">Data-Driven Clarity Over Hearsay</div>
+          <div class="why-text">Most institution comparisons rely on word-of-mouth and marketing. This report uses quantifiable data from official sources — NAAC, NIRF, ARWU, and institutional disclosures — to ground every claim.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div>
+          <div class="why-title">Institutional Fit, Not Institutional Prestige</div>
+          <div class="why-text">IITM's prestige means nothing for a student seeking mass corporate placements. VIT's placement volume means little to a research aspirant. Fit is the only metric that matters in a life-defining choice.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div>
+          <div class="why-title">Transparency as a Quality Metric</div>
+          <div class="why-text">An institution's willingness to publish placement data, faculty counts, and financial disclosures is itself a quality signal. This analysis explicitly flags missing data — so you know what questions to ask.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">04</div>
+        <div>
+          <div class="why-title">Global vs. Industrial Integration</div>
+          <div class="why-text">From IITM Zanzibar to PSG's physical co-location with a 70-year-old industrial institution, the definition of "world-ready" differs vastly. This report maps those differences without bias.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">05</div>
+        <div>
+          <div class="why-title">The ROI Question Is Unanswered — By Design</div>
+          <div class="why-text">Exact fee structures remain unpublished by all three institutions. This report surfaces that gap, because true ROI calculation is impossible without it. Demand this data during your campus visit.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">06</div>
+        <div>
+          <div class="why-title">Four Years That Shape Four Decades</div>
+          <div class="why-text">The institution you choose becomes your credential, your network, your intellectual identity, and your career runway. Choosing well requires this kind of structured, honest analysis — not brochures.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATION -->
+<section class="recommendation" id="recommendation">
+  <div class="recommendation-inner">
+    <div class="reveal">
+      <div class="section-label">Final Recommendations</div>
+      <h2 class="section-title">Choose With <em>Conviction</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Based on the depth, scale, and clarity of available data — and more importantly, on student ambition profiles.</p>
+    </div>
+    <div class="rec-grid reveal">
+      <div class="rec-card r1">
+        <div class="rec-icon">🏆</div>
+        <div class="rec-for">For the Research & Academia-Oriented Student</div>
+        <div class="rec-inst">IIT Madras</div>
+        <div class="rec-desc">The definitive choice for India's next generation of researchers, innovators, and deep-tech founders. With 829 active projects, 146 patents, a Zanzibar campus, and joint PhDs with 20 global institutions, IITM offers an unmatched environment for those who want to push the boundaries of knowledge.</div>
+      </div>
+      <div class="rec-card r2">
+        <div class="rec-icon">🌐</div>
+        <div class="rec-for">For the Corporate & Global Mobility-Oriented Student</div>
+        <div class="rec-inst">VIT University</div>
+        <div class="rec-desc">The most transparent and corporate-integrated campus in Tamil Nadu. With 14,044 placement offers, a highest CTC of ₹1 Crore, 868 recruiting companies, and an International Transfer Programme with 500+ global partners, VIT constructs the most well-documented pathway to a high-paying career.</div>
+      </div>
+      <div class="rec-card r3">
+        <div class="rec-icon">⚙️</div>
+        <div class="rec-for">For the Core Engineering & Manufacturing Student</div>
+        <div class="rec-inst">PSG College of Technology</div>
+        <div class="rec-desc">For students drawn to the physical world of manufacturing, mechanical systems, and industrial engineering, PSG's unique co-location with the PSG Industrial Institute offers a historically rare integration of academic rigor and industry practice. Its legacy speaks where current data is silent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <div class="section-label reveal">Take the Next Step</div>
+    <h2 class="cta-title reveal">
+      Your Future<br>Begins with a<br><em>Decision</em>
+    </h2>
+    <p class="cta-text reveal">
+      Connect with admissions teams, explore research collaboration opportunities, or simply
+      request more information. The right institution is waiting — and so are the people
+      who can answer the questions this report raised.
+    </p>
+    <div class="cta-actions reveal">
+      <a class="btn-primary" href="#">Request Admission Info</a>
+      <a class="btn-secondary" href="#">Research Collaboration</a>
+    </div>
+    <div class="cta-divider"></div>
+    <div class="cta-links reveal">
+      <a class="cta-link" href="#">IIT Madras Website</a>
+      <a class="cta-link" href="#">VIT University Website</a>
+      <a class="cta-link" href="#">PSG College Website</a>
+      <a class="cta-link" href="#">Download Full Report</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Academic<span>Benchmark</span></div>
+  <div class="footer-note">© 2025 · Institutional Analysis Report · Tamil Nadu, India</div>
+</footer>
+
+<script>
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Progress Bars
+  const progObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.research-highlights, .research-grid > div:last-child').forEach(el => progObserver.observe(el));
+  // Also trigger for any progress fill visible
+  const allBars = document.querySelectorAll('[data-width]');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+      }
+    });
+  }, { threshold: 0.1 });
+  allBars.forEach(bar => barObserver.observe(bar));
+
+  // Tabs
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
